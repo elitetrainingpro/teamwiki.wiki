@@ -18,13 +18,13 @@
 
 * How to update your personal GitHub repository when a new branch in trainerassist repository is created:
 
-* * 1) type` git fetch trainerassist` in your shell. This tells git to "fetch" all branches from that remote, but will not yet add any of them to your local list of branches. It will be up to you to merge them when you're ready.
+* * 1) type` git fetch trainerassist.com` in your shell. This tells git to "fetch" all branches from that remote, but will not yet add any of them to your local list of branches. It will be up to you to merge them when you're ready.
 
 * * 2. typing `git branch -a` will list not only your active branches, but a list of the fetched branches, or "refs" as they are known.
 
 * * 3. You can now checkout these fetched branches and create a new working branch from it:
 
-* * * Type `git checkout remotes/trainerassist/<branch_name>`.
+* * * Type `git checkout remotes/trainerassist.com/<branch_name>`.
 
 * * * * This will give you a temporary "remote tracking" branch that you can work from and make experimental changes, but is not quite part of your list of branches yet.
 
