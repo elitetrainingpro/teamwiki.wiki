@@ -1,0 +1,25 @@
+## Setting Up Environment
+1. Make sure to download [XAMPP](https://www.apachefriends.org/index.html).
+2. Next, fork the Elite Training Pro project. Once your fork is set up, then you can start to clone your project. You will want to make sure your cloned project is in the htdocs directory of XAMPP so you will be able to view the php pages locally in your browser. Note: We are using Laravel, which is a PHP framework, so there is a lot of stuff here already, which will help in setting up the environment.
+3. Once you have cloned your project, from the command line go to the project's root directory, and then run `composer install`.
+4. When composer is finished being installed, you should see a file in the root directory called _.env.example_. Copy this file and then rename it to just say _.env_.
+5. In the command line run `php artisan key:generate`. If you get an error saying "Whoops,....", thne go to config/app.php and find `‘debug’ => env(‘APP_DEBUG’, false)` and change it to _true_. You should be able to run `php artisan key:generate`.
+6. Make sure MySQL and Apache is running in XAMPP, and then in your browser you should be able to see the project by typing localhost/your-directory-name-of-the-project/folder-you-want-to-go-to (example: localhost/elitetrainingpro.com/public).
+
+If you are getting any errors that are not very clear, then you can add this debug code to the php file you are trying to view: `ini_set("display_errors","On"); error_reporting(E_ALL);` Try viewing it now and it should give you a better description of the issue.
+
+## Development Information
+If you are not familiar with Git then familiarize yourself with it.
+1. Make sure you have a remote for your fork and for the elitetrainingpro repository for that specific project.
+2. The elite training pro project should have a master and a staging branch. You should as well for your fork, and it should be identical always to your the main project. To view your branches type `git branch` in the cmd.
+3. To go to a specific branch, type `git checkout name-of-branch`. 
+4. What I always do to ensure I don't mess anything up, I never make any changes to the master or staging branch when I am working on a task. I simply just create a new branch for that specific task, and I use the staging branch to pull from the staging branch of the elitetrainingpro project. This ensures that my staging branch is always  up to date with tested code that works. To create a new branch for a task you are doing then in the command line type `git checkout -b branch-name`.
+
+### NOTE: if you are going to create branches for your tasks then make sure go to the staging branch first before creating the new branch. When you create a new branch, it will copy everything into the new branch from the branch you are currently in. So if you are in a branch that has a bunch of issues, and you create a new branch from that branch, then you will be copying all the issues to the new branch. This is why I like to not touch the staging branch so I know that it is tested code that works from the main project. So, simply go to `git checkout staging`, and then create your new branch.
+5. To add your branch to your forked repository, you can do `git add .`, `git commit -m "your description here"`, and then `git push -u remote-name branch-name`. You should now see your branch on GitHub.
+
+## Tasks and Pull Requests
+Tasks will be created on GitHub, and then assigned to individuals. This is when creating a new branch is good to do. Whenever you start a new task, simply create a new branch for that tasks. This way if you have to stop what you are doing in the middle of a task to do another task first, then you can save your work for that tasks, and then go to the other branch. Tasks can be view by going to _Issues_ on github under the The Elite Training Pro repository name. This is where you can assign tasks to yourself. You can all see what tasks are assigned to you by going to _Issues_ at the top of the page, and then _Assigned_.
+
+Once you finish a task and it has been tested, then you can create a pull request to the staging branch of the main project. This can be done by going to your tasks branch on GitHub, and then pressing the Pull Request button. Before you send the Pull Request, make sure the base says _staging_, and the the compare is your branch. Also in the text area make your you type _Closes #issue_number_. Every issue(task) on GitHub has a number, and you once this task has been accepted then it will close this task automatically. So, this step is important.
+We will do a pull_request into staging branch of the main project. As a rule, you can not merge your own requests. As a team, we will go over all the pull requests together to make sure nothing that hasn't been tested isn't going to the main project. At the end of our Sprint, the main staging branch will be merged into the master branch, which will be what is live.
